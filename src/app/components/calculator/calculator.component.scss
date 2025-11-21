@@ -1,0 +1,168 @@
+.calculator-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.calculator-card {
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  padding: 30px;
+  max-width: 350px;
+  width: 100%;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 30px;
+
+  h1 {
+    font-size: 2.5em;
+    margin: 0;
+    color: #667eea;
+    font-weight: 700;
+  }
+
+  .tagline {
+    color: #764ba2;
+    font-size: 0.9em;
+    margin: 5px 0 0 0;
+    font-weight: 500;
+  }
+}
+
+.display {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  min-height: 100px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+
+  .expression {
+    font-size: 0.9em;
+    color: #666;
+    min-height: 20px;
+    margin-bottom: 10px;
+    font-weight: 500;
+  }
+
+  .result {
+    font-size: 2.5em;
+    color: #667eea;
+    font-weight: 700;
+    word-break: break-all;
+    text-align: right;
+  }
+}
+
+.buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.btn {
+  padding: 15px;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f0f0f0;
+  color: #333;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  touch-action: manipulation;
+
+  &:hover {
+    background: #e0e0e0;
+    transform: scale(1.02);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+
+  &.btn-operator {
+    background: #667eea;
+    color: white;
+
+    &:hover {
+      background: #5568d3;
+    }
+  }
+
+  &.btn-clear {
+    background: #ff6b6b;
+    color: white;
+    flex: 1;
+
+    &:hover {
+      background: #ff5252;
+    }
+  }
+
+  &.btn-equals {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 1.8em;
+
+    &:hover {
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+  }
+}
+
+.number-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .calculator-card {
+    padding: 20px;
+  }
+
+  .app-header h1 {
+    font-size: 2em;
+  }
+
+  .display .result {
+    font-size: 2em;
+  }
+
+  .btn {
+    padding: 12px;
+    font-size: 1.2em;
+  }
+
+  .button-row {
+    gap: 8px;
+  }
+
+  .buttons-grid {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 768px) {
+  .calculator-card {
+    max-width: 400px;
+  }
+}

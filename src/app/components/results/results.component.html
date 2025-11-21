@@ -1,0 +1,41 @@
+<div class="results-container">
+  <div class="results-card" *ngIf="calculation">
+    <div class="results-header">
+      <h1>🎉 Results Unlocked!</h1>
+      <p class="subtitle">Thanks for the payment!</p>
+    </div>
+
+    <div class="calculation-display">
+      <div class="calculation-box">
+        <div class="label">Expression</div>
+        <div class="expression">{{ calculation.expression }}</div>
+      </div>
+
+      <div class="equals-sign">=</div>
+
+      <div class="result-box">
+        <div class="label">Result</div>
+        <div class="result">{{ calculation.result }}</div>
+      </div>
+    </div>
+
+    <div class="payment-badge">
+      <span class="badge-icon">✅</span>
+      <span class="badge-text">Paid ₹10 - INR</span>
+    </div>
+
+    <div class="action-buttons">
+      <button class="btn btn-copy" (click)="copyResult()">
+        📋 Copy Result
+      </button>
+      <button class="btn btn-new" (click)="newCalculation()">
+        🧮 New Calculation
+      </button>
+    </div>
+
+    <div class="footer-note">
+      <p>Thanks for supporting GanitPay! 🚀</p>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

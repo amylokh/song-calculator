@@ -1,0 +1,35 @@
+<div class="calculator-container">
+  <div class="calculator-card">
+    <div class="app-header">
+      <h1>💰 GanitPay</h1>
+      <p class="tagline">GanitPay - Chota Bhai of Google Pay™</p>
+    </div>
+
+    <div class="display">
+      <div class="expression">{{ expression }}</div>
+      <div class="result">{{ displayValue }}</div>
+    </div>
+
+    <div class="buttons-grid">
+      <button class="btn btn-clear" (click)="clear()">C</button>
+      <button class="btn btn-clear" (click)="backspace()">←</button>
+      <!-- <button class="btn btn-operator" (click)="onButtonClick('/')">/</button>
+      <button class="btn btn-operator" (click)="onButtonClick('*')">×</button> -->
+
+      <div class="number-pad">
+        <div *ngFor="let row of buttons" class="button-row">
+          <button 
+            *ngFor="let btn of row"
+            class="btn"
+            [class.btn-operator]="isOperator(btn)"
+            [class.btn-equals]="btn === '='"
+            (click)="onButtonClick(btn)"
+          >
+            {{ btn }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

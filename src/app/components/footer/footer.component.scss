@@ -1,0 +1,57 @@
+.app-footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.02);
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+
+  p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #ffffff;
+    font-weight: 500;
+
+    .heart {
+      animation: heartbeat 1.5s ease-in-out infinite;
+      display: inline-block;
+    }
+  }
+
+  .linkedin-link {
+    color: #16e975;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+
+    &:hover {
+      color: #509455;
+      text-decoration: underline;
+      text-shadow: 0 0 8px rgba(102, 126, 234, 0.3);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .app-footer {
+    padding: 15px;
+
+    p {
+      font-size: 0.85em;
+    }
+  }
+}

@@ -1,0 +1,88 @@
+<div class="payment-container">
+  <div class="payment-card" *ngIf="!paymentSuccess">
+    <div class="payment-header">
+      <button class="back-btn" (click)="goBack()">← Back</button>
+      <h2>Unlock Results</h2>
+    </div>
+
+    <div class="payment-info">
+      <p class="info-text">Enter the payment amount to unlock your result:</p>
+      
+      <div class="amount-input-section">
+        <div class="amount-controls">
+          <button class="amount-btn decrement" (click)="decrementAmount()" [disabled]="paymentAmount <= minAmount || isProcessing">
+            −
+          </button>
+          
+          <div class="amount-input-wrapper">
+            <label for="amountInput" class="amount-label">Payment Amount</label>
+            <div class="input-group">
+              <span class="currency">₹</span>
+              <input 
+                id="amountInput"
+                type="number" 
+                [(ngModel)]="paymentAmount" 
+                (input)="onAmountChange()"
+                [min]="minAmount"
+                class="amount-input"
+                [disabled]="isProcessing"
+              />
+            </div>
+          </div>
+          
+          <button class="amount-btn increment" (click)="incrementAmount()" [disabled]="isProcessing">
+            +
+          </button>
+        </div>
+        
+        <p class="helper-text">Minimum amount: ₹{{ minAmount }}</p>
+        <p class="error-message" *ngIf="amountError">{{ amountError }}</p>
+      </div>
+      
+      <p class="info-subtext">One-time payment per calculation</p>
+    </div>
+
+    <div class="upi-section">
+      <h3>Pay with UPI</h3>
+      <p class="upi-subtitle">Choose your UPI provider:</p>
+      
+      <div class="upi-providers">
+        <button 
+          *ngFor="let provider of upiProviders"
+          class="provider-btn"
+          [class.active]="selectedUpiProvider === provider.id"
+          (click)="selectUpiProvider(provider.id)"
+          [disabled]="isProcessing"
+        >
+          <span class="provider-icon">{{ provider.icon }}</span>
+          <span class="provider-name">{{ provider.name }}</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="security-info">
+      <span class="lock-icon">🔒</span>
+      <span>Secure payment processed instantly</span>
+    </div>
+
+    <button 
+      class="pay-btn"
+      (click)="processPayment()"
+      [disabled]="!isPayButtonEnabled()"
+    >
+      <span *ngIf="!isProcessing">Pay ₹{{ paymentAmount }}</span>
+      <span *ngIf="isProcessing">Processing...</span>
+    </button>
+  </div>
+
+  <div class="success-card" *ngIf="paymentSuccess">
+    <div class="success-animation">
+      <div class="checkmark">✓</div>
+    </div>
+    <h2>Payment Successful!</h2>
+    <p>Thank you for your payment.</p>
+    <p class="redirect-text">Redirecting to results...</p>
+  </div>
+
+  <app-footer></app-footer>
+</div>
