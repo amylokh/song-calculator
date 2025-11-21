@@ -43,17 +43,29 @@
             "production": {
               "budgets": [
                 {
-                  "type": "initial",
+                  "type": "bundle",
+                  "name": "main",
+                  "baseline": "500kb",
                   "maximumWarning": "500kb",
                   "maximumError": "1mb"
                 },
                 {
-                  "type": "anyComponentStyle",
-                  "maximumWarning": "2kb",
-                  "maximumError": "4kb"
+                  "type": "bundle",
+                  "name": "polyfills",
+                  "baseline": "128kb",
+                  "maximumWarning": "128kb",
+                  "maximumError": "256kb"
+                },
+                {
+                  "type": "bundle",
+                  "name": "styles",
+                  "baseline": "50kb",
+                  "maximumWarning": "50kb",
+                  "maximumError": "100kb"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "baseHref": "/song-calculator/"
             },
             "development": {
               "optimization": false,
